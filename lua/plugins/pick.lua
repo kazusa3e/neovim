@@ -5,6 +5,8 @@ end
 local pick = require("mini.pick")
 pick.setup()
 
+require("plugins.document-symbols")
+
 local function mtime(path)
 	local stat = vim.uv.fs_stat(path)
 	if not stat then
