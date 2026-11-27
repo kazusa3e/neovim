@@ -3,6 +3,7 @@ local plugins = {
 	treesitter = true, -- nvim-treesitter (+ parser registry): highlight/indent/parsers
 	completion = true, -- blink.cmp: LSP/path/snippet/buffer completion
 	lsp = true, -- native LSP config (no external plugin)
+	diagflow = true, -- diagflow.nvim: display diagnostics for the current line
 	gitsigns = true, -- gitsigns.nvim: preview, stage, reset, and navigate Git hunks
 	surround = true, -- nvim-surround: add/delete/change via `s`/`ds`/`cs` (VS Code-style `s`)
 	conform = true, -- conform.nvim: external formatters with LSP fallback
@@ -33,6 +34,11 @@ end
 
 if plugins.lsp then
 	require("lsp")
+end
+
+-- Load after LSP so Diagflow can replace native virtual text.
+if plugins.diagflow then
+	require("plugins.diagflow")
 end
 
 if plugins.gitsigns then
